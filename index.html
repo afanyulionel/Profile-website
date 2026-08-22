@@ -127,11 +127,6 @@
     <script>
 
 
-
-<<<<<<< HEAD
-=======
-
->>>>>>> 1e6dc6e23f079cdb46119eb40f36aef1bf330a50
       const name = document.getElementById("name");
       const email = document.getElementById("email");
       const message = document.getElementById("message");
@@ -158,7 +153,16 @@
         textMessage.textContent = "Your message must be atleast 3 words";
         isValid = false;
       }
+
+      if(isValid) {
+        window.alert("Message sent successfully!")
+        return true;
+      }else {
+        return false;
+      }
       })
+
+      
 
 
 

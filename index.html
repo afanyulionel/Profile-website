@@ -128,6 +128,10 @@
 
 
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 1e6dc6e23f079cdb46119eb40f36aef1bf330a50
       const name = document.getElementById("name");
       const email = document.getElementById("email");
       const message = document.getElementById("message");
@@ -147,11 +151,12 @@
       if(name.value.length < 3) {
         nameMessage.style.color = "red";
         nameMessage.textContent = "Name must be atleast 3 characters";
-        isValid = true;
+        isValid = false;
       }
       if(message.value.split(" ").length < 3) {
         textMessage.style.color = "red";
-        textMessage.textContent = "Your message must be atleast 3 words"
+        textMessage.textContent = "Your message must be atleast 3 words";
+        isValid = false;
       }
       })
 

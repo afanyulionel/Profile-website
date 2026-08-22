@@ -105,14 +105,17 @@
         <form class="contact-form">
           <label for="name">Name</label>
           <input type="text" id="name" required />
+          <small id="name-message"></small>
 
           <label for="email">Email</label>
           <input type="email" id="email" required />
+          <small id="email-message"></small>
 
           <label for="message">Message</label>
           <textarea id="message" rows="5" required></textarea>
+          <small id="textarea-message"></small>
 
-          <button type="submit" class="btn">Send Message</button>
+          <button type="submit" class="btn" id="send-btn">Send Message</button>
         </form>
       </section>
     </main>
@@ -122,6 +125,40 @@
       <p>&copy; 2026 Bryann Nsom. Built for efficiency.</p>
     </footer>
     <script>
+
+
+
+
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const message = document.getElementById("message");
+      const btn = document.getElementById("send-btn");
+
+      const nameMessage = document.getElementById("name-message");
+      const emailMessage = document.getElementById("email-message");
+      const textMessage = document.getElementById("textarea-message");
+      let isValid = true;
+
+      btn.addEventListener("click", () => {
+        if (email.value === "" || !email.value.includes("@") || !email.value.includes(".")) {
+        emailMessage.style.color = "red";
+        emailMessage.textContent = "Enter correct email";
+        isValid = false;
+      }
+      if(name.value.length < 3) {
+        nameMessage.style.color = "red";
+        nameMessage.textContent = "Name must be atleast 3 characters";
+        isValid = true;
+      }
+      if(message.value.split(" ").length < 3) {
+        textMessage.style.color = "red";
+        textMessage.textContent = "Your message must be atleast 3 words"
+      }
+      })
+
+
+
+      
       // document...
       const getInTouchBtn = document.getElementById("get-in-touch");
       const messageBox = document.getElementById("message-box");

@@ -64,11 +64,11 @@
         <h2>Skills</h2>
         <div class="skills-grid">
           <!-- Inject from JavaScript -->
-          <div class="skill-card">HTML5 &amp; CSS3</div>
+          <!-- <div class="skill-card">HTML5 &amp; CSS3</div>
           <div class="skill-card">Python</div>
           <div class="skill-card">Django Framework</div>
           <div class="skill-card">C / C++</div>
-          <div class="skill-card">JavaScript</div>
+          <div class="skill-card">JavaScript</div> -->
         </div>
       </section>
 
@@ -92,9 +92,9 @@
         <h2>Hobbies &amp; Interests</h2>
         <ul class="hobbies-list">
           <!-- Inject from JavaScript -->
-          <li>Algorithm Design/ Coding</li>
+          <!-- <li>Algorithm Design/ Coding</li>
           <li>Open Source Contributing</li>
-          <li>AI Hardware Architecture</li>
+          <li>AI Hardware Architecture</li> -->
         </ul>
       </section>
 
@@ -105,14 +105,17 @@
         <form class="contact-form">
           <label for="name">Name</label>
           <input type="text" id="name" required />
+          <small id="name-message"></small>
 
           <label for="email">Email</label>
           <input type="email" id="email" required />
+          <small id="email-message"></small>
 
           <label for="message">Message</label>
           <textarea id="message" rows="5" required></textarea>
+          <small id="textarea-message"></small>
 
-          <button type="submit" class="btn">Send Message</button>
+          <button type="submit" class="btn" id="send-btn">Send Message</button>
         </form>
       </section>
     </main>
@@ -122,6 +125,74 @@
       <p>&copy; 2026 Bryann Nsom. Built for efficiency.</p>
     </footer>
     <script>
+
+
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const message = document.getElementById("message");
+      const btn = document.getElementById("send-btn");
+
+      const nameMessage = document.getElementById("name-message");
+      const emailMessage = document.getElementById("email-message");
+      const textMessage = document.getElementById("textarea-message");
+      let isValid = true;
+
+      btn.addEventListener("click", () => {
+        if (email.value === "" || !email.value.includes("@") || !email.value.includes(".")) {
+        emailMessage.style.color = "red";
+        emailMessage.textContent = "Enter correct email";
+        isValid = false;
+      }
+      if(name.value.length < 3) {
+        nameMessage.style.color = "red";
+        nameMessage.textContent = "Name must be atleast 3 characters";
+        isValid = false;
+      }
+      if(message.value.split(" ").length < 3) {
+        textMessage.style.color = "red";
+        textMessage.textContent = "Your message must be atleast 3 words";
+        isValid = false;
+      }
+
+      if(isValid) {
+        window.alert("Message sent successfully!")
+        return true;
+      }else {
+        return false;
+      }
+      })
+
+
+      const skills = [
+        "HTML5 & CSS3",
+        "Python",
+        "Django Framework",
+        "C / C++",
+        "JavaScript",
+      ];
+
+      const hobbies = [
+        "Algorithm Design/ Coding",
+        "Open Source Contributing",
+        "AI Hardware Architecture",
+      ];
+
+      const skillGrid = document.querySelector(".skills-grid");
+      const hobbiesList = document.querySelector(".hobbies-list");
+
+      skills.forEach((skill) => {
+        const skillCard = document.createElement("div");
+        skillCard.className = "skill-card";
+        skillCard.textContent = skill;
+        skillGrid.append(skillCard);
+      });
+
+      hobbies.forEach((hobby) => {
+        const hobbyItem = document.createElement("li");
+        hobbyItem.textContent = hobby;
+        hobbiesList.append(hobbyItem);
+      });
+
       // document...
       const getInTouchBtn = document.getElementById("get-in-touch");
       const messageBox = document.getElementById("message-box");
@@ -137,18 +208,9 @@
     contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
     })
-      // write entire js here...
-      // window
-      /**
-       * 1. alert
-       * 2. Prompt
-       *
-       *
-       **/
-      //   alert("Welcome to my personal profile website!"); // Display an alert message
-      //   prompt("Please enter your name:"); // Prompt the user for input
+    
     </script>
-    <!-- <script src="./scripts/script.js"></script> -->
+    <script src="./scripts/script.js"></script>
     <!-- remote source -->
     <!-- <script src="https://js.com/app.js"></script> -->
   </body>
